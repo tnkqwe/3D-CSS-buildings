@@ -1,0 +1,612 @@
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+
+    <style>
+        :root {
+            font-size: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        img {
+            display: block;
+        }
+
+        img:hover {
+            filter: contrast(200%);
+        }
+
+        .perspective {
+            width: 100%;
+            height: 100vh;
+            max-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            perspective: 150rem;
+        }
+
+        main {
+            transform-style: preserve-3d;
+            width: 100%;
+        }
+
+        header {
+            transform-style: preserve-3d;
+        }
+
+        footer {
+            transform-style: preserve-3d;
+        }
+
+        .city {
+            --height: 500vh;
+            --width: 100%;
+
+            transform-style: preserve-3d;
+            height: var(--height);
+            width: var(--width);
+            position: relative;
+        }
+
+        .rectagle,
+        .group {
+            --x: 0rem;
+            --y: 0rem;
+            --z: 0rem;
+            --rx: 0;
+            --ry: 0;
+            --rz: 0;
+            --rd: 0deg;
+            transform-style: preserve-3d;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate3d(calc(-50% + var(--x)), calc(-50% + var(--y)), calc(var(--z))) rotate3d(var(--rx), var(--ry), var(--rz), var(--rd));
+        }
+
+        .rectagle img {
+            width: 100%;
+            height: auto;
+        }
+
+        .group--1 {
+            --x: -90rem;
+            --y: -50%;
+            --z: -80rem;
+            --ry: 1;
+            --rd: 0deg;
+        }
+
+        .rectagle--1 {
+            --x: 0rem;
+            --y: -50%;
+            --z: 25rem;
+            --rx: 0;
+            --ry: 0;
+            --rz: 0;
+            --rd: 0deg;
+            width: 50rem;
+            height: 100rem;
+            background-image: url("https://i.imgur.com/MQC2pUf.jpeg");
+            background-size: 100% auto;
+        }
+
+        .rectagle--1a {
+            --x: 0rem;
+            --y: -50%;
+            --z: 25rem;
+            --rx: 0;
+            --ry: 1;
+            --rz: 0;
+            --rd: -90deg;
+            width: 50rem;
+            height: 100rem;
+            transform-origin: right;
+            background-image: url("https://i.imgur.com/MQC2pUf.jpeg");
+            background-size: 100% auto;
+        }
+
+        .rectagle--1b {
+            --x: 0rem;
+            --y: -100rem;
+            --z: 0rem;
+            --rx: 1;
+            --ry: 0;
+            --rz: 0;
+            --rd: -90deg;
+            width: 50rem;
+            height: 50rem;
+            background-image: url("https://i.imgur.com/39TJjvX.jpeg");
+        }
+
+        .group--2 {
+            --x: -91rem;
+            --y: -50%;
+            --z: -210rem;
+            --ry: 1;
+            --rd: -10deg;
+        }
+
+        .rectagle--2 {
+            --x: 0rem;
+            --y: -50%;
+            --z: 25rem;
+            --rx: 0;
+            --ry: 0;
+            --rz: 0;
+            --rd: 0deg;
+            width: 50rem;
+            height: 150rem;
+            background-image: url("https://i.imgur.com/5VPdKkN.jpeg");
+            background-size: 100% auto;
+        }
+
+        .rectagle--2a {
+            --x: 0rem;
+            --y: -50%;
+            --z: 25rem;
+            --rx: 0;
+            --ry: 1;
+            --rz: 0;
+            --rd: -90deg;
+            width: 50rem;
+            height: 150rem;
+            transform-origin: right;
+            background-image: url("https://i.imgur.com/5VPdKkN.jpeg");
+            background-size: 100% auto;
+        }
+
+        .rectagle--2b {
+            --x: 0rem;
+            --y: -150rem;
+            --z: 0rem;
+            --rx: 1;
+            --ry: 0;
+            --rz: 0;
+            --rd: -90deg;
+            width: 50rem;
+            height: 50rem;
+            background-image: url("https://i.imgur.com/39TJjvX.jpeg");
+        }
+
+        .group--3 {
+            --x: -65rem;
+            --y: -50%;
+            --z: -315rem;
+            --ry: 1;
+            --rd: -58deg;
+        }
+
+        .rectagle--3 {
+            --x: 0rem;
+            --y: -50%;
+            --z: 25rem;
+            --rx: 0;
+            --ry: 0;
+            --rz: 0;
+            --rd: 0deg;
+            width: 70rem;
+            height: 100rem;
+            background-image: url("https://i.imgur.com/sdsMW8E.jpeg");
+            background-size: 75% auto;
+        }
+
+        .rectagle--3a {
+            --x: 0rem;
+            --y: -50%;
+            --z: 25rem;
+            --rx: 0;
+            --ry: 1;
+            --rz: 0;
+            --rd: -90deg;
+            width: 70rem;
+            height: 100rem;
+            transform-origin: right;
+            background-image: url("https://i.imgur.com/sdsMW8E.jpeg");
+            background-size: 75% auto;
+        }
+
+        .rectagle--3b {
+            --x: 0rem;
+            --y: -100rem;
+            --z: -10rem;
+            --rx: 1;
+            --ry: 0;
+            --rz: 0;
+            --rd: -90deg;
+            width: 70rem;
+            height: 70rem;
+            background-image: url("https://i.imgur.com/39TJjvX.jpeg");
+        }
+
+        .rectagle--3c {
+            --x: 0rem;
+            --y: calc(-50% - 100rem);
+            --z: 15rem;
+            --rx: 0;
+            --ry: 0;
+            --rz: 0;
+            --rd: 0deg;
+            width: 50rem;
+            height: 150rem;
+            background-image: url("https://i.imgur.com/sdsMW8E.jpeg");
+            background-size: 100% auto;
+        }
+
+        .rectagle--3d {
+            --x: 0rem;
+            --y: calc(-50% - 100rem);
+            --z: 15rem;
+            --rx: 0;
+            --ry: 1;
+            --rz: 0;
+            --rd: -90deg;
+            width: 50rem;
+            height: 150rem;
+            transform-origin: right;
+            background-image: url("https://i.imgur.com/sdsMW8E.jpeg");
+            background-size: 100% auto;
+        }
+
+        .rectagle--3e {
+            --x: 0rem;
+            --y: -250rem;
+            --z: -10rem;
+            --rx: 1;
+            --ry: 0;
+            --rz: 0;
+            --rd: -90deg;
+            width: 50rem;
+            height: 50rem;
+            background-image: url("https://i.imgur.com/39TJjvX.jpeg");
+        }
+
+        .group--4 {
+            --x: 90rem;
+            --y: -50%;
+            --z: -45rem;
+            --ry: 1;
+            --rd: 0deg;
+        }
+
+        .rectagle--4 {
+            --x: 0rem;
+            --y: -50%;
+            --z: 25rem;
+            --rx: 0;
+            --ry: 0;
+            --rz: 0;
+            --rd: 0deg;
+            width: 50rem;
+            height: 130rem;
+            background-image: url("https://i.imgur.com/1xHDs7O.jpeg");
+            background-size: 100% auto;
+        }
+
+        .rectagle--4a {
+            --x: 0rem;
+            --y: -50%;
+            --z: 25rem;
+            --rx: 0;
+            --ry: 1;
+            --rz: 0;
+            --rd: 90deg;
+            width: 50rem;
+            height: 130rem;
+            transform-origin: left;
+            background-image: url("https://i.imgur.com/1xHDs7O.jpeg");
+            background-size: 100% auto;
+        }
+
+        .rectagle--4b {
+            --x: 0rem;
+            --y: -130rem;
+            --z: 0rem;
+            --rx: 1;
+            --ry: 0;
+            --rz: 0;
+            --rd: -90deg;
+            width: 50rem;
+            height: 50rem;
+            background-image: url("https://i.imgur.com/39TJjvX.jpeg");
+        }
+
+        .group--5 {
+            --x: 90rem;
+            --y: -50%;
+            --z: -160rem;
+            --ry: 1;
+            --rd: 0deg;
+        }
+
+        .rectagle--5 {
+            --x: 0rem;
+            --y: -50%;
+            --z: 25rem;
+            --rx: 0;
+            --ry: 0;
+            --rz: 0;
+            --rd: 0deg;
+            width: 50rem;
+            height: 180rem;
+            background-image: url("https://i.imgur.com/oLaNduH.jpeg");
+            background-size: 100% auto;
+        }
+
+        .rectagle--5a {
+            --x: 0rem;
+            --y: -50%;
+            --z: 25rem;
+            --rx: 0;
+            --ry: 1;
+            --rz: 0;
+            --rd: 90deg;
+            width: 50rem;
+            height: 180rem;
+            transform-origin: left;
+            background-image: url("https://i.imgur.com/oLaNduH.jpeg");
+            background-size: 100% auto;
+        }
+
+        .rectagle--5b {
+            --x: 0rem;
+            --y: -180rem;
+            --z: 0rem;
+            --rx: 1;
+            --ry: 0;
+            --rz: 0;
+            --rd: -90deg;
+            width: 50rem;
+            height: 50rem;
+            background-image: url("https://i.imgur.com/39TJjvX.jpeg");
+        }
+
+        .group--6 {
+            --x: 60rem;
+            --y: -50%;
+            --z: -310rem;
+            --ry: 1;
+            --rd: 55deg;
+        }
+
+        .rectagle--6 {
+            --x: 13rem;
+            --y: -50%;
+            --z: 25rem;
+            --rx: 0;
+            --ry: 1;
+            --rz: 0;
+            --rd: 90deg;
+            width: 75rem;
+            height: 240rem;
+            transform-origin: left;
+            background-image: url("https://i.imgur.com/3TaDcAd.jpeg");
+            background-size: 66.66666% auto;
+        }
+
+        .rectagle--6a {
+            --x: 0rem;
+            --y: -50%;
+            --z: 25rem;
+            --rx: 0;
+            --ry: 1;
+            --rz: 0;
+            --rd: 0deg;
+            width: 50rem;
+            height: 240rem;
+            transform-origin: left;
+            background-image: url("https://i.imgur.com/3TaDcAd.jpeg");
+            background-size: 100% auto;
+        }
+
+        .rectagle--6b {
+            --x: 0rem;
+            --y: -240rem;
+            --z: -12.5rem;
+            --rx: 1;
+            --ry: 0;
+            --rz: 0;
+            --rd: -90deg;
+            width: 50rem;
+            height: 75rem;
+            background-image: url("https://i.imgur.com/39TJjvX.jpeg");
+        }
+
+        .rectagle--7 {
+            --x: -90rem;
+            --y: -50%;
+            --z: 50rem;
+            --rx: 1;
+            --ry: 0;
+            --rz: 0;
+            --rd: 90deg;
+            transform-origin: bottom;
+            width: 100rem;
+            height: 300rem;
+            background-image: url("https://i.imgur.com/39TJjvX.jpeg");
+        }
+
+        .rectagle--8 {
+            --x: 90rem;
+            --y: -50%;
+            --z: 50rem;
+            --rx: 1;
+            --ry: 0;
+            --rz: 0;
+            --rd: 90deg;
+            transform-origin: bottom;
+            width: 100rem;
+            height: 300rem;
+            background-image: url("https://i.imgur.com/39TJjvX.jpeg");
+        }
+
+        .rectagle--9 {
+            --x: 110rem;
+            --y: 50%;
+            --z: 50rem;
+            --rx: 0;
+            --ry: 1;
+            --rz: 0;
+            --rd: 90deg;
+            transform-origin: left;
+            height: 35rem;
+            width: 300rem;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("https://i.imgur.com/39TJjvX.jpeg");
+        }
+
+        .rectagle--10 {
+            --x: -110rem;
+            --y: 50%;
+            --z: 50rem;
+            --rx: 0;
+            --ry: 1;
+            --rz: 0;
+            --rd: -90deg;
+            transform-origin: right;
+            height: 35rem;
+            width: 300rem;
+            background-image: url("https://i.imgur.com/39TJjvX.jpeg");
+        }
+
+        .rectagle--11 {
+            --x: 0rem;
+            --y: calc(-50% + 35rem);
+            --z: 50rem;
+            --rx: 1;
+            --ry: 0;
+            --rz: 0;
+            --rd: 90deg;
+            transform-origin: bottom;
+            width: 80rem;
+            height: 300rem;
+            background-image: url("https://i.imgur.com/39TJjvX.jpeg");
+        }
+
+        .rectagle--12 {
+            --x: 0rem;
+            --y: -55rem;
+            --z: -250rem;
+            --rx: 1;
+            --ry: 0;
+            --rz: 0;
+            --rd: 90deg;
+            transform-origin: bottom;
+            width: 300rem;
+            height: 110rem;
+            background-image: url("https://i.imgur.com/39TJjvX.jpeg");
+        }
+
+        .rectagle--13 {
+            --x: 0rem;
+            --y: calc(-50% + 35rem);
+            --z: -250rem;
+            --rx: 0;
+            --ry: 0;
+            --rz: 0;
+            --rd: 0deg;
+            width: 80rem;
+            height: 35rem;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("https://i.imgur.com/39TJjvX.jpeg");
+        }
+    </style>
+
+    <body>
+        <div class="perspective">
+            <header></header>
+            <main>
+                <section class="city">
+                    <div class="group group--1">
+                        <div class="rectagle rectagle--1">
+                        </div>
+                        <div class="rectagle rectagle--1a">
+                        </div>
+                        <div class="rectagle rectagle--1b">
+                        </div>
+                    </div>
+                    
+                    <div class="group group--2">
+                        <div class="rectagle rectagle--2">
+                        </div>
+                        <div class="rectagle rectagle--2a">
+                        </div>
+                        <div class="rectagle rectagle--2b">
+                        </div>
+                    </div>
+
+                    <div class="group group--3">
+                        <div class="rectagle rectagle--3">
+                        </div>
+                        <div class="rectagle rectagle--3a">
+                        </div>
+                        <div class="rectagle rectagle--3b">
+                        </div>
+
+                        <div class="rectagle rectagle--3c">
+                        </div>
+                        <div class="rectagle rectagle--3d">
+                        </div>
+                        <div class="rectagle rectagle--3e">
+                        </div>
+                    </div>
+                    
+                    <div class="group group--4">
+                        <div class="rectagle rectagle--4">
+                        </div>
+                        <div class="rectagle rectagle--4a">
+                        </div>
+                        <div class="rectagle rectagle--4b">
+                        </div>
+                    </div>
+
+                    <div class="group group--5">
+                        <div class="rectagle rectagle--5">
+                        </div>
+                        <div class="rectagle rectagle--5a">
+                        </div>
+                        <div class="rectagle rectagle--5b">
+                        </div>
+                    </div>
+
+                    <div class="group group--6">
+                        <div class="rectagle rectagle--6">
+                        </div>
+                        <div class="rectagle rectagle--6a">
+                        </div>
+                        <div class="rectagle rectagle--6b">
+                        </div>
+                    </div>
+
+                    <div class="rectagle rectagle--7">
+                    </div>
+                    <div class="rectagle rectagle--8">
+                    </div>
+                    <div class="rectagle rectagle--9">
+                    </div>
+                    <div class="rectagle rectagle--10">
+                    </div>
+                    <div class="rectagle rectagle--11">
+                    </div>
+                    <div class="rectagle rectagle--12">
+                    </div>
+                    <div class="rectagle rectagle--13">
+                    </div>
+                </section>
+            </main>
+            <footer></footer>
+        </div>
+    </body>
+</html>
+
+<!-- https://i.imgur.com/MQC2pUf.jpeg -->
+ <!-- https://i.imgur.com/5VPdKkN.jpeg -->
+  <!-- https://i.imgur.com/sdsMW8E.jpeg -->
+   <!-- https://i.imgur.com/1xHDs7O.jpeg -->
+    <!-- https://i.imgur.com/oLaNduH.jpeg -->
+     <!-- https://i.imgur.com/3TaDcAd.jpeg -->
+      <!-- https://i.imgur.com/39TJjvX.jpeg -->
